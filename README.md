@@ -1,9 +1,11 @@
 # Circle
 
-## How to run
+See it yourself here -> https://gitgetgot415.github.io/Circle/
+
+## How to run locally
 
 Open `index.html` in a web browser
 
 That's it
 
-Circle runs locally, so you don't need to install anything else
+You don't need to install anything else
