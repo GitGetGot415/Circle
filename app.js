@@ -24,7 +24,7 @@ const documents = [
     name: "Care contacts",
     category: "Contacts",
     shared: "Maria · October 20",
-    heading: "Your circle",
+    heading: "Maria’s care circle",
     text: "Alex · Caregiver\nJason · Caregiver\nMaria · Care recipient",
   },
 ];
@@ -128,7 +128,7 @@ function visitCard(includeDate = false) {
 
 function walkCard() {
   return card("Afternoon walk", `
-    <p>3:00 PM · Assigned to Maria</p>
+    <p>3:00 PM · For Maria</p>
     ${button("View afternoon walk details →", "walk", "text")}`);
 }
 
@@ -140,14 +140,14 @@ function homeView() {
   const upcoming = appointmentFirst ? appointment + walkCard() : walkCard() + appointment;
   return `${heading("A little care, together.", displayDate(demoDate))}
     <div class="stack">
-      ${card("Good morning, Maria", `<p>You have ${plansToday} today and 1 task to finish.</p>`, true)}
+      ${card("Maria’s care overview", `<p>Maria has ${plansToday} today and 1 care task remaining.</p>`, true)}
       <h2 class="section-label">Up next</h2>
       ${upcoming}
-      ${card("Latest from your circle", `
+      ${card("Latest from Maria’s circle", `
         <p><strong>${escapeHtml(latest.author)} · ${escapeHtml(latest.time)}</strong></p>
         <p class="note-text">${escapeHtml(latest.text)}</p>
         ${button("View shift note →", "open-note", "text", latest.id)}`)}
-      ${button("View today’s care tasks", "today", "secondary")}
+      ${button("View Maria’s care tasks", "today", "secondary")}
     </div>`;
 }
 
@@ -187,8 +187,8 @@ function visitView() {
   return `${heading("Clinic visit", "Appointment details", "visit-back")}
     <div class="stack">
       ${card(displayDate(visit.date), `<p>${visitTimeRange()}</p><p>Community clinic</p>`, true)}
-      ${card("Your care team", "<p>Alex · Ride and appointment support</p><p>Maria · Attending</p>")}
-      ${card("Before you go", "<p>Clinic paperwork is in Documents.</p>")}
+      ${card("Maria’s care team", "<p>Alex · Ride and appointment support</p><p>Maria · Attending</p>")}
+      ${card("Before Maria’s visit", "<p>Clinic paperwork is in Documents.</p>")}
       ${button("Reschedule appointment", "reschedule")}
       ${button("View clinic paperwork", "open-document", "secondary", 0)}
     </div>`;
@@ -210,7 +210,7 @@ function rescheduleView() {
 }
 
 function rescheduledView() {
-  return `${heading("You’re all set.", "The new time is on your calendar.", "calendar")}
+  return `${heading("You’re all set.", "The new time is on Maria’s care calendar.", "calendar")}
     <div class="stack">
       ${success("Appointment updated", "The new time is saved in this demo.")}
       ${card("Clinic visit", `<p>${displayDate(visit.date)}</p><p>${visitTimeRange()}</p>
@@ -232,7 +232,7 @@ function noteCard(note, showDetails = false) {
 function messagesView() {
   return `${heading("Messages", "Maria’s circle · 3 members")}
     <div class="stack">
-      ${card("Your care contacts", `
+      ${card("Maria’s care contacts", `
         <p><strong>Alex</strong> · Caregiver</p>
         <p><strong>Jason</strong> · Caregiver</p>
         <p><strong>Maria</strong> · Care recipient</p>`)}
@@ -243,7 +243,7 @@ function messagesView() {
 }
 
 function noteAudience() {
-  return card("Shared with your circle", "<p>Maria, Alex and Jason are the intended readers.</p>");
+  return card("Shared with Maria’s circle", "<p>Maria, Alex and Jason are the intended readers.</p>");
 }
 
 function noteFormView() {
@@ -316,13 +316,13 @@ function settingsView() {
   return `${heading("Settings", "Maria’s care circle")}
     <div class="stack">
       ${card("Reading preferences", "<p>Text size: Standard</p><p>Contrast: Standard</p>")}
-      ${card("Your care circle", "<p>Maria · Alex · Jason</p>")}
+      ${card("Maria’s care circle", "<p>Maria · Alex · Jason</p>")}
       ${button("Back to Home", "home", "secondary")}
     </div>`;
 }
 
 function todayView() {
-  return `${heading("Today’s care", displayDate(demoDate), "home")}
+  return `${heading("Maria’s care tasks", displayDate(demoDate), "home")}
     <div class="stack">
       ${card("1 of 2 tasks complete", "<p>Afternoon walk is still to do.</p>", true)}
       ${walkCard()}
@@ -332,7 +332,7 @@ function todayView() {
 
 function walkView() {
   return `${heading("Afternoon walk", "Today at 3:00 PM", "walk-back")}
-    <div class="stack">${card("Assigned to you, Maria", "<p>A short walk in the garden.</p>", true)}</div>`;
+    <div class="stack">${card("Care activity for Maria", "<p>A short walk in the garden.</p>", true)}</div>`;
 }
 
 const views = {
